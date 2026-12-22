@@ -1,0 +1,42 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("../fonts/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Brand colours from the brief. Everything below them is a tint or shade of these four. */
+  --color-paper: #ffffff;
+  --color-ink: #1c2a48;
+  --color-accent: #4a669c;
+  --color-cta: #d97757;
+
+  --color-paper-2: #f3f5f9;
+  --color-paper-3: #dfe6f1;
+  --color-ink-2: #46536f;
+  --color-muted: #5c6880;
+  --color-rule: #d5dce8;
+  --color-accent-ink: #ffffff;
+  --color-focus: #4a669c;
+  --color-cta-hover: #e58c6f;
+  --color-on-dark: #dfe6f1;
+  --color-on-dark-line: #7d93bd;
+  --gradient-brand: linear-gradient(112deg, #1c2a48 0%, #1f2f51 34%, #35507f 62%, #4a669c 80%, #8ba3cc 108%);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Lato", ui-sans-serif, system-ui, sans-serif;
+
+  --space-2xs: 4px; --space-xs: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
+  --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px; --space-5xl: 128px;
+
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: 1.25rem;
+  --text-figure: 3rem; --text-display: 4rem;
+  --tracking-display: -0.012em;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-load: 700ms;
+
+  --container: 1264px; --gutter: 32px; --gap-columns: 64px;
+  --radius: 12px;
+  --z-raised: 10; --z-sticky: 200; --z-sticky-nav: 300; --z-toast: 500;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --gap-columns: 48px; --text-display: 3.25rem; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --text-display: 2.25rem; --text-lead: 1.125rem; --text-figure: 2.5rem; } }
