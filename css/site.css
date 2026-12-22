@@ -2,6 +2,7 @@
  * paper: oklch(100% 0 0) · accent: oklch(51% 0.09 262) · display: Plus Jakarta Sans · body: Lato · hero: left text on a navy-to-blue ground, treatment photo right, trust bar over the lower edge · nav: floating white bar · footer: large surname on the gradient · imagery: photographs supplied by the client · signature: the treatment photograph on the navy ground
  * surface: absolute · axes: light/geometric-sans/chromatic-blue · posture: brand ground in hero and footer, white between · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V3 · weakest: P, a navy practice site is expected; the call button is the only warm colour on the page */
+/* waive 82, 27: motion widened at the client's request; every effect has a reduced-motion fallback */
 /* waive 23: the gradient is the brand ground the client asked for (hero, form, row hover, footer) */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -27,18 +28,21 @@
 .menu { display: flex; align-items: center; gap: var(--space-xl); }
 .menu ul { display: flex; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
 .menu li a { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-md); border-radius: var(--radius); text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.menu li a[aria-current] { color: var(--color-ink); font-weight: 700; }
 .menu li a:hover { background: var(--color-paper-2); color: var(--color-ink); }
 .toggle { display: none; }
 
 /* Hero */
-.hero { margin-top: -88px; padding-top: 88px; background: var(--gradient-brand); color: var(--color-paper); }
+.hero { position: relative; isolation: isolate; overflow: clip; margin-top: -88px; padding-top: 88px; background: var(--color-ink); color: var(--color-paper); }
 .hero :focus-visible { outline-color: var(--color-paper); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-2xl) calc(var(--space-4xl) + var(--space-2xl)); }
 .hero h1 { font-size: var(--text-display); font-weight: 700; line-height: 1.08; letter-spacing: var(--tracking-display); }
-.hero h1 span { display: block; }
+.hero h1 .line { display: block; }
 .hero__lead { max-width: 36ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; color: var(--color-on-dark); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xl); }
 
+.hero::before { content: ""; position: absolute; inset: -8%; z-index: -1; background: var(--gradient-brand); transform: translate(var(--mx, 0), var(--my, 0)); transition: transform var(--dur-drift) var(--ease-out); }
+.frame { overflow: clip; border-radius: var(--radius); }
 .photo { width: 100%; height: clamp(400px, 58svh, 520px); object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); background: var(--color-paper-3); }
 
 /* Trust bar */
@@ -68,14 +72,8 @@
 .row h3 { font-size: 1.75rem; letter-spacing: var(--tracking-display); }
 .row p { max-width: 40ch; color: var(--color-ink-2); transition: color var(--dur-short) var(--ease-out); }
 .row .icon { width: 28px; height: 28px; color: var(--color-cta); transition: transform var(--dur-short) var(--ease-out); }
-.row::before, .treat::before { content: ""; position: absolute; inset: -1px calc(-1 * var(--space-xl)); z-index: -1; border-radius: var(--radius); background: var(--gradient-row); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.row::before, .treat::before { content: ""; position: absolute; inset: -1px calc(-1 * var(--space-xl)); z-index: -1; border-radius: var(--radius); background: var(--gradient-row); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path var(--dur-spread) var(--ease-spread); }
 .row:focus-visible { border-radius: var(--radius); }
-@media (hover: hover) {
-  .row:hover, .row:hover p { color: var(--color-paper); }
-  .row:hover::before { opacity: 1; }
-  .row:hover .icon { transform: translateX(8px); color: var(--color-paper); }
-  .treat:hover .more .icon { color: var(--color-paper); }
-}
 
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
@@ -138,7 +136,6 @@ address a, .footer a { display: inline-flex; align-items: center; min-height: 44
 .more { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; margin-top: var(--space-md); font-weight: 700; }
 .more .icon { color: var(--color-cta); transition: transform var(--dur-short) var(--ease-out); }
 .more:hover .icon { transform: translateX(4px); }
-@media (hover: hover) { .treat:hover { color: var(--color-paper); } .treat:hover::before { opacity: 1; } .treat:hover :focus-visible { outline-color: var(--color-paper); } }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); }
 .split h2 { font-size: 2rem; }
 .split p, .split .list { max-width: 52ch; margin-top: var(--space-lg); }
@@ -165,11 +162,59 @@ address a, .footer a { display: inline-flex; align-items: center; min-height: 44
 
 .callbar { display: none; }
 
-/* One load-in. The headline never waits for it. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero__visual, .trust ul { animation: settle var(--dur-load) var(--ease-out) both; }
-  @keyframes settle { from { opacity: 0; transform: translateY(16px); } }
+/* The gradient spreads from the cursor. On touch screens it opens on the row in the middle of the screen. */
+@media (hover: hover) {
+  :is(.row, .treat):hover::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+  :is(.row, .treat):hover, .row:hover p { color: var(--color-paper); }
+  .row:hover .icon { transform: translateX(8px); color: var(--color-paper); }
+  .treat:hover .more .icon { color: var(--color-paper); }
+  .treat:hover :focus-visible { outline-color: var(--color-paper); }
 }
+:is(.row, .treat).is-lit::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+:is(.row, .treat).is-lit, .row.is-lit p, .is-lit .icon, .is-lit .more .icon { color: var(--color-paper); }
+
+/* Words rise out of their own line */
+.w { display: inline-block; overflow: clip; padding: 0 0.06em 0.16em; margin: 0 -0.06em -0.16em; vertical-align: top; }
+.w > span { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* Opening: headline word by word, then the photograph opens, then the facts */
+  .hero h1 .w > span { animation: rise var(--dur-load) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  .hero h1 .w:nth-child(2) { --i: 1; } .hero h1 .w:nth-child(3) { --i: 2; } .hero h1 .w:nth-child(4) { --i: 3; } .hero h1 .w:nth-child(5) { --i: 4; }
+  .hero h1 .line + .line .w { --i: 3; } .hero h1 .line + .line .w + .w { --i: 4; }
+  .hero__lead { animation: settle var(--dur-load) var(--ease-out) 260ms both; }
+  .hero__actions, .jump { animation: settle var(--dur-load) var(--ease-out) 340ms both; }
+  .frame { animation: open 900ms var(--ease-spread) 80ms both; }
+  .photo { animation: pull 1400ms var(--ease-out) 80ms both; }
+  .trust ul { animation: settle var(--dur-load) var(--ease-out) 420ms both; }
+  .trust li > * { animation: settle var(--dur-load) var(--ease-out) 560ms both; }
+  .trust li:nth-child(2) > * { animation-delay: 660ms; }
+  .trust li:nth-child(3) > * { animation-delay: 760ms; }
+  .trust strong .icon { animation: star 800ms var(--ease-out) 900ms both; }
+  @keyframes rise { from { transform: translateY(110%); } }
+  @keyframes settle { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes open { from { clip-path: inset(100% 0 0 0 round 12px); } to { clip-path: inset(0 0 0 0 round 12px); } }
+  @keyframes pull { from { transform: scale(1.18); } }
+  @keyframes star { from { opacity: 0; transform: rotate(-144deg) scale(0.3); } }
+
+  /* On scroll. site.js adds .motion, so without it everything is simply there. */
+  .motion [data-in] { opacity: 0; transform: translateY(32px); transition: opacity var(--dur-load) var(--ease-out), transform var(--dur-load) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+  .motion [data-in].is-in { opacity: 1; transform: none; }
+  .motion [data-words] .w > span { transform: translateY(110%); transition: transform var(--dur-load) var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+  .motion [data-words].is-in .w > span { transform: none; }
+  .motion .slot { clip-path: inset(100% 0 0 0 round 12px); transition: clip-path 900ms var(--ease-spread); }
+  .motion .slot.is-in { clip-path: inset(0 0 0 0 round 12px); }
+  .motion .week i { transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-spread); transition-delay: calc(var(--i, 0) * 110ms); }
+  .motion .week .is-in i { transform: none; }
+
+  /* Small answers to the pointer */
+  .btn--call:hover .icon, .phone:hover .icon { animation: ring 500ms var(--ease-out); }
+  @keyframes ring { 20% { transform: rotate(-16deg); } 45% { transform: rotate(13deg); } 70% { transform: rotate(-8deg); } }
+  .footer__name .w > span { transition: transform var(--dur-load) var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+}
+@media print { [data-in], [data-words] .w > span, .slot, .week i { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
 
 @media (max-width: 60rem) {
   .toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius); background: var(--color-paper-2); color: var(--color-ink); cursor: pointer; }

@@ -66,3 +66,65 @@ if (form) {
     }
   });
 }
+
+// Motion. Everything below is decoration: skipped when the visitor asks for less movement.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const all = (sel) => [...document.querySelectorAll(sel)];
+  const wrap = (part) => {
+    const outer = document.createElement('span');
+    const inner = document.createElement('span');
+    outer.className = 'w';
+    inner.textContent = part;
+    outer.append(inner);
+    return outer;
+  };
+  const split = (el, by) => {
+    const parts = el.textContent.trim().split(by);
+    el.replaceChildren(...parts.flatMap((part, i) => {
+      const w = wrap(part);
+      w.style.setProperty('--i', i);
+      return by === '' || i === 0 ? [w] : [' ', w];
+    }));
+    el.dataset.words = '';
+  };
+  all('.section h2, blockquote p').forEach((el) => split(el, ' '));
+  all('.footer__name').forEach((el) => split(el, ''));
+
+  // Siblings follow each other, everything else arrives on its own
+  all('.rows li, .langs li, .treats > *, .split > div:not(.hero *), .footer__grid > *').forEach((el) => {
+    el.dataset.in = '';
+    el.style.setProperty('--i', el.matches('.treats > *') ? 0 : [...el.parentElement.children].indexOf(el));
+  });
+  all('.about h3, .about > div > p, blockquote footer, .contact .phone, .week h3, address, .form').forEach((el) => { el.dataset.in = ''; });
+  all('.week li').forEach((el, i) => el.style.setProperty('--i', i));
+
+  const reveal = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in');
+    reveal.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.documentElement.classList.add('motion');
+  // .slot is clipped shut, so its section stands in for it
+  all('[data-in], [data-words], .week li').forEach((el) => reveal.observe(el));
+  all('.slot').forEach((slot) => new IntersectionObserver(([e], io) => {
+    if (e.isIntersecting) { slot.classList.add('is-in'); io.disconnect(); }
+  }, { rootMargin: '0px 0px -20% 0px' }).observe(slot.parentElement));
+
+  // The gradient starts where the pointer comes in and leaves where it goes out
+  const panels = all('.row, .treat');
+  const place = (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--x', `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty('--y', `${e.clientY - box.top}px`);
+  };
+  if (matchMedia('(hover: hover)').matches) {
+    panels.forEach((el) => { el.addEventListener('pointerenter', place); el.addEventListener('pointerleave', place); });
+    all('.hero').forEach((hero) => hero.addEventListener('pointermove', (e) => {
+      hero.style.setProperty('--mx', `${((e.clientX / innerWidth) - 0.5) * -6}%`);
+      hero.style.setProperty('--my', `${((e.clientY / innerHeight) - 0.5) * -6}%`);
+    }));
+  } else {
+    const lit = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-lit', e.isIntersecting)), { rootMargin: '-46% 0px -46% 0px' });
+    panels.forEach((el) => lit.observe(el));
+  }
+}

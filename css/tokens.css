@@ -37,7 +37,8 @@
   --tracking-display: -0.012em;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-load: 700ms;
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-load: 800ms; --dur-spread: 650ms; --dur-drift: 1200ms;
+  --ease-spread: cubic-bezier(0.65, 0, 0.35, 1);
 
   --container: 1264px; --gutter: 32px; --gap-columns: 64px;
   --radius: 12px;
