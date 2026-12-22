@@ -6,6 +6,7 @@
 <title>Zahnarzt Wien-Wieden | Dr. Vesselin Mladenov, 1040</title>
 <meta name="description" content="Dr. Vesselin Mladenov, Zahnarzt in der Margaretenstraße 47, 1040 Wien. ÖGK, BVAEB, SVS und KFA. Termin unter 01 586 51 09.">
 <meta name="theme-color" content="#1c2a48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="css/tokens.css" as="style">
 <link rel="preload" href="css/base.css" as="style">
@@ -19,21 +20,22 @@
 <svg hidden aria-hidden="true">
   <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 
 <header class="header">
   <div class="container">
     <div class="bar">
-      <a class="brand" href="/">Dr. Vesselin Mladenov<span>Zahnarzt, 1040 Wien</span></a>
+      <a class="brand" href="index.html">Dr. Vesselin Mladenov<span>Zahnarzt, 1040 Wien</span></a>
       <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 8h16M4 16h16"/><path class="close" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <nav class="menu" id="menu" aria-label="Hauptmenü">
         <ul>
-          <li><a href="#leistungen">Leistungen</a></li>
-          <li><a href="#ueber-uns">Über uns</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="leistungen.html">Leistungen</a></li>
+          <li><a href="index.html#ueber-uns">Über uns</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
         </ul>
         <a class="btn btn--call btn--nav" href="tel:+4315865109"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>01 586 51 09</a>
       </nav>
@@ -67,7 +69,78 @@
       </ul>
     </div>
   </section>
+
+  <section class="section" id="leistungen">
+    <div class="container">
+      <h2>Wobei Dr. Mladenov Ihnen hilft</h2>
+      <ul class="rows">
+        <li><a class="row" href="leistungen.html#parodontologie"><h3>Parodontologie</h3><p>Das Zahnfleisch blutet, geht zurück oder ein Zahn fühlt sich locker an.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a class="row" href="leistungen.html#zahnchirurgie"><h3>Zahnchirurgie</h3><p>Ein Zahn ist nicht mehr zu retten oder ein Weisheitszahn macht Probleme.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a class="row" href="leistungen.html#mundhygiene"><h3>Vorsorge und Mundhygiene</h3><p>Nichts tut weh, und das soll so bleiben.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="ueber-uns">
+    <div class="container about">
+      <figure class="slot">
+        <figcaption><b>FOTO: Porträt Dr. Mladenov</b> Hochformat, in Ordinationskleidung, ohne Maske, vor heller Wand.</figcaption>
+      </figure>
+      <div>
+        <h2>Dr. Vesselin Mladenov erklärt zuerst und behandelt dann</h2>
+        <blockquote>
+          <p>„… ich wurde immer ausführlich aufgeklärt vom Herrn Dr., bevor er mit der Behandlung los legte.“</p>
+          <footer>Aus einer <a href="https://www.docfinder.at/zahnarzt/1040-wien/dr-vesselin-mladenov/bewertungen" rel="noopener">Patientenbewertung auf DocFinder</a></footer>
+        </blockquote>
+        <p>Seine Ordination ist auf der Wieden, Margaretenstraße 47, Stiege 1, Tür 6. Seine Schwerpunkte sind das Zahnfleisch und zahnärztliche Eingriffe.</p>
+        <h3>Reden Sie mit ihm in der Sprache, die Ihnen leichter fällt</h3>
+        <ul class="langs"><li>Deutsch</li><li>Englisch</li><li>Spanisch</li><li>Serbisch</li><li>Russisch</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt">
+    <div class="container contact">
+      <div>
+        <h2>Am schnellsten geht es am Telefon</h2>
+        <a class="phone" href="tel:+4315865109"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>01 586 51 09</a>
+        <div class="week">
+          <h3>Ordination nach Vereinbarung</h3>
+          <ul>
+            <li class="late" data-day="1"><b>Mo</b><i></i><span>13:00</span><span>bis 18:30</span></li>
+            <li data-day="2"><b>Di</b><i></i><span>8:00</span><span>bis 13:30</span></li>
+            <li class="late" data-day="3"><b>Mi</b><i></i><span>13:00</span><span>bis 18:30</span></li>
+            <li data-day="4"><b>Do</b><i></i><span>8:00</span><span>bis 13:30</span></li>
+            <li data-day="5"><b>Fr</b><i></i><span>8:00</span><span>bis 13:30</span></li>
+          </ul>
+        </div>
+        <address>Margaretenstraße 47, Stiege 1, Tür 6<br>1040 Wien<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr.+Vesselin+Mladenov+Margaretenstra%C3%9Fe+47+1040+Wien" rel="noopener">Route planen</a></address>
+      </div>
+      <form class="form" method="post" data-endpoint="" novalidate>
+        <h3>Oder Sie schreiben uns</h3>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+        <div class="field"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="tel-err"><p class="err" id="tel-err"></p></div>
+        <div class="field field--wide"><label for="email">E-Mail (freiwillig)</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+        <div class="field field--wide"><label for="text">Worum geht es?</label><textarea id="text" name="text" rows="4" required aria-describedby="text-err"></textarea><p class="err" id="text-err"></p></div>
+        <div class="field field--wide"><label class="check"><input type="checkbox" name="consent" id="consent" required aria-describedby="consent-err"><span>Ich bin einverstanden, dass die Ordination meine Angaben, auch zu meiner Gesundheit, zur Beantwortung verwendet. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</span></label><p class="err" id="consent-err"></p></div>
+        <button class="btn btn--main" type="submit">Anfrage senden</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><b>Dr. Vesselin Mladenov</b><p>Margaretenstraße 47/1/6<br>1040 Wien</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr.+Vesselin+Mladenov+Margaretenstra%C3%9Fe+47+1040+Wien" rel="noopener">Route planen</a></div>
+      <div><b>Ordination</b><p>Mo und Mi 13:00 bis 18:30<br>Di, Do und Fr 8:00 bis 13:30</p><a href="tel:+4315865109">01 586 51 09</a></div>
+      <nav aria-label="Fußzeile"><a href="leistungen.html">Leistungen</a><a href="index.html#ueber-uns">Über uns</a><a href="index.html#kontakt">Kontakt</a></nav>
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="cookies.html">Cookies</a><a href="https://edgeweb.sk" rel="noopener">Web: edgeweb.sk</a></nav>
+    </div>
+    <p class="footer__name" aria-hidden="true">Mladenov</p>
+  </div>
+</footer>
 
 <div class="callbar"><a class="btn btn--call" href="tel:+4315865109"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Jetzt anrufen</a></div>
 <script src="js/site.js" defer></script>
